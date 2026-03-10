@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识点学习 - 线性代数</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="player-page">
+    <div class="player-container">
+        <!-- 视频区域 -->
+        <section class="video-section">
+            <a href="index.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>返回首页</span>
+            </a>
+            
+            <div class="video-wrapper">
+                <div class="video-player" id="video-container">
+                    <!-- 视频将通过JS动态加载 -->
+                </div>
+            </div>
+            
+            <div class="video-info">
+                <h1 class="video-title" id="video-title">加载中...</h1>
+                <p class="video-meta" id="video-meta">线性代数基础课程</p>
+            </div>
+        </section>
+
+        <!-- 知识点区域 -->
+        <aside class="knowledge-section">
+            <div class="knowledge-header">
+                <h2>知识点总结</h2>
+                <p class="chapter-label" id="chapter-label">章节加载中...</p>
+            </div>
+            <div class="knowledge-content" id="knowledge-content">
+                <!-- 知识点内容将通过JS动态加载 -->
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // 二级目录数据
+        const chapterData = {
+            '1-1': {
+                title: '1.1 排列和逆序',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=1'
+            },
+            '1-2': {
+                title: '1.2 n 阶行列式',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=2'
+            },
+            '1-3': {
+                title: '1.3 行列式的基本性质',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=3'
+            },
+            '1-4': {
+                title: '1.4 行列式按行 (列) 展开定理及拉普拉斯定理',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=4'
+            },
+            '1-5': {
+                title: '1.5 克拉默法则',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=5'
+            },
+            '2-1': {
+                title: '2.1 矩阵的概念',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=6'
+            },
+            '2-2': {
+                title: '2.2 矩阵的运算',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=7'
+            },
+            '2-3': {
+                title: '2.3 分块矩阵',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=8'
+            },
+            '2-4': {
+                title: '2.4 方阵的行列式、逆矩阵',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=9'
+            },
+            '2-5': {
+                title: '2.5 初等变换与初等矩阵',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=10',
+                hasSubsections: true
+            },
+            '2-6': {
+                title: '2.6 矩阵的秩',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=11'
+            },
+            '3-1': {
+                title: '3.1 向量的概念及运算性质',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=12'
+            },
+            '3-2': {
+                title: '3.2 向量组的线性相关性',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=13'
+            },
+            '3-3': {
+                title: '3.3 向量组线性相关性的判别定理',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=14'
+            },
+            '3-4': {
+                title: '3.4 向量组的秩与极大无关组',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=15'
+            },
+            '3-5': {
+                title: '3.5 向量空间的基本概念',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=16'
+            },
+            '4-1': {
+                title: '4.1 线性方程组的基本概念',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=17'
+            },
+            '4-2': {
+                title: '4.2 解线性方程组',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=18'
+            },
+            '4-3': {
+                title: '4.3 齐次线性方程组解的结构',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=19'
+            },
+            '4-4': {
+                title: '4.4 非齐次线性方程组解的结构',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=20'
+            },
+            '5-1': {
+                title: '5.1 向量的内积',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=21'
+            },
+            '5-2': {
+                title: '5.2 方阵的特征值与特征向量',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=22'
+            },
+            '5-3': {
+                title: '5.3 相似矩阵',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=23'
+            },
+            '5-4': {
+                title: '5.4 实对称矩阵的相似对角化',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=24'
+            },
+            '5-5': {
+                title: '5.5 二次型及其标准形',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=25'
+            },
+            '5-6': {
+                title: '5.6 正定二次型',
+                videoUrl: 'https://player.bilibili.com/player.html?bvid=BV1Et421E7jk&page=26'
+            }
+        };
+
+        // 三级目录数据
+        const subsectionData = {
+            '2-5-1': {
+                title: '2.5.1 初等行变换的几何意义',
+                videoType: 'local',
+                videoPath: 'videos/2/2.5/2.5.1',
+                description: '初等行变换包含交换两行、某行非零倍乘、行倍加三种操作。从几何上看，它是对矩阵行向量构成的行空间做保维、保秩的线性变换，不改变行空间的维数与矩阵的秩，也不改变对应线性方程组的解。本质是在不改动解空间的前提下，对行向量做平移、缩放与交换，便于化简求解。'
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // 加载本地视频
+        function loadLocalVideo(videoPath) {
+            // 尝试加载常见视频格式
+            const videoExtensions = ['mp4', 'webm', 'ogg'];
+            const videoContainer = document.getElementById('video-container');
+            
+            // 创建video元素
+            const video = document.createElement('video');
+            video.className = 'local-video-player';
+            video.controls = true;
+            video.autoplay = false;
+            
+            // 添加多个source元素
+            videoExtensions.forEach(ext => {
+                const source = document.createElement('source');
+                source.src = `${videoPath}.${ext}`;
+                source.type = `video/${ext}`;
+                video.appendChild(source);
+            });
+            
+            video.innerHTML += '您的浏览器不支持视频播放';
+            
+            videoContainer.innerHTML = '';
+            videoContainer.appendChild(video);
+        }
+
+        // 加载B站视频
+        function loadBilibiliVideo(videoUrl) {
+            const videoContainer = document.getElementById('video-container');
+            videoContainer.innerHTML = `
+                <iframe 
+                    src="${videoUrl}"
+                    scrolling="no" 
+                    border="0" 
+                    frameborder="no" 
+                    framespacing="0" 
+                    allowfullscreen="true">
+                </iframe>
+            `;
+        }
+
+        // 加载章节内容
+        function loadChapter() {
+            const chapterId = getUrlParam('chapter') || '1-1';
+            const subsectionId = getUrlParam('subsection');
+            
+            // 如果是三级目录
+            if (subsectionId && subsectionData[subsectionId]) {
+                const subsection = subsectionData[subsectionId];
+                const parentChapter = chapterData[chapterId];
+                
+                // 设置标题
+                document.getElementById('video-title').textContent = subsection.title;
+                document.getElementById('chapter-label').textContent = parentChapter ? parentChapter.title : '';
+                document.getElementById('video-meta').textContent = '本地动画视频';
+                document.title = subsection.title + ' - 线性代数';
+                
+                // 加载本地视频
+                if (subsection.videoType === 'local') {
+                    loadLocalVideo(subsection.videoPath);
+                }
+                
+                // 设置知识点描述
+                const knowledgeContent = document.getElementById('knowledge-content');
+                knowledgeContent.innerHTML = `
+                    <div class="knowledge-block">
+                        <h3>内容概述</h3>
+                        <p>${subsection.description}</p>
+                    </div>
+                `;
+                
+                return;
+            }
+            
+            // 二级目录
+            const data = chapterData[chapterId];
+            
+            if (data) {
+                // 如果有三级目录，显示提示
+                if (data.hasSubsections) {
+                    document.getElementById('video-container').innerHTML = `
+                        <div class="subsections-hint">
+                            <h3>本章节包含多个子主题</h3>
+                            <p>请点击下方列表选择具体学习内容</p>
+                            <div class="subsections-list">
+                                ${getSubsectionsForChapter(chapterId)}
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('video-title').textContent = data.title;
+                    document.getElementById('chapter-label').textContent = data.title;
+                    document.getElementById('video-meta').textContent = '请选择子主题';
+                    document.title = data.title + ' - 线性代数';
+                    return;
+                }
+                
+                // 加载B站视频
+                loadBilibiliVideo(data.videoUrl);
+                
+                // 设置标题
+                document.getElementById('video-title').textContent = data.title;
+                document.getElementById('chapter-label').textContent = data.title;
+                document.title = data.title + ' - 线性代数';
+                
+                // 清空知识点内容
+                document.getElementById('knowledge-content').innerHTML = '';
+            } else {
+                // 默认加载第一章第一节
+                loadChapterById('1-1');
+            }
+        }
+
+        // 获取章节对应的三级目录
+        function getSubsectionsForChapter(chapterId) {
+            const subsections = [];
+            for (const [id, data] of Object.entries(subsectionData)) {
+                if (id.startsWith(chapterId)) {
+                    subsections.push(`
+                        <a href="player.html?chapter=${chapterId}&subsection=${id}" class="subsection-link">
+                            <span class="subsection-id">${id}</span>
+                            <span class="subsection-title">${data.title}</span>
+                        </a>
+                    `);
+                }
+            }
+            return subsections.join('');
+        }
+
+        // 加载指定章节
+        function loadChapterById(chapterId) {
+            const data = chapterData[chapterId];
+            if (data) {
+                loadBilibiliVideo(data.videoUrl);
+                document.getElementById('video-title').textContent = data.title;
+                document.getElementById('chapter-label').textContent = data.title;
+                document.title = data.title + ' - 线性代数';
+                document.getElementById('knowledge-content').innerHTML = '';
+            }
+        }
+
+        // 页面加载时执行
+        document.addEventListener('DOMContentLoaded', loadChapter);
+    </script>
+</body>
+</html>

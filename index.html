@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线性代数 - 互动学习平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 粒子背景画布 -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- 目录触发区域 -->
+    <div class="sidebar-trigger">
+        <div class="trigger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <span class="trigger-text">目录</span>
+    </div>
+    
+    <!-- 侧边栏目录 -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>目录</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="chapter-list">
+                <li class="chapter-item">
+                    <span class="chapter-title">第一章 行列式</span>
+                    <ul class="section-list">
+                        <li><a href="player.html?chapter=1-1">1.1 排列和逆序</a></li>
+                        <li><a href="player.html?chapter=1-2">1.2 n 阶行列式</a></li>
+                        <li><a href="player.html?chapter=1-3">1.3 行列式的基本性质</a></li>
+                        <li><a href="player.html?chapter=1-4">1.4 行列式按行 (列) 展开定理及拉普拉斯定理</a></li>
+                        <li><a href="player.html?chapter=1-5">1.5 克拉默法则</a></li>
+                    </ul>
+                </li>
+                <li class="chapter-item">
+                    <span class="chapter-title">第二章 矩阵</span>
+                    <ul class="section-list">
+                        <li><a href="player.html?chapter=2-1">2.1 矩阵的概念</a></li>
+                        <li><a href="player.html?chapter=2-2">2.2 矩阵的运算</a></li>
+                        <li><a href="player.html?chapter=2-3">2.3 分块矩阵</a></li>
+                        <li><a href="player.html?chapter=2-4">2.4 方阵的行列式、逆矩阵</a></li>
+                        <li><a href="player.html?chapter=2-5">2.5 初等变换与初等矩阵</a></li>
+                        <li><a href="player.html?chapter=2-6">2.6 矩阵的秩</a></li>
+                    </ul>
+                </li>
+                <li class="chapter-item">
+                    <span class="chapter-title">第三章 向量空间</span>
+                    <ul class="section-list">
+                        <li><a href="player.html?chapter=3-1">3.1 向量的概念及运算性质</a></li>
+                        <li><a href="player.html?chapter=3-2">3.2 向量组的线性相关性</a></li>
+                        <li><a href="player.html?chapter=3-3">3.3 向量组线性相关性的判别定理</a></li>
+                        <li><a href="player.html?chapter=3-4">3.4 向量组的秩与极大无关组</a></li>
+                        <li><a href="player.html?chapter=3-5">3.5 向量空间的基本概念</a></li>
+                    </ul>
+                </li>
+                <li class="chapter-item">
+                    <span class="chapter-title">第四章 线性方程组</span>
+                    <ul class="section-list">
+                        <li><a href="player.html?chapter=4-1">4.1 线性方程组的基本概念</a></li>
+                        <li><a href="player.html?chapter=4-2">4.2 解线性方程组</a></li>
+                        <li><a href="player.html?chapter=4-3">4.3 齐次线性方程组解的结构</a></li>
+                        <li><a href="player.html?chapter=4-4">4.4 非齐次线性方程组解的结构</a></li>
+                    </ul>
+                </li>
+                <li class="chapter-item">
+                    <span class="chapter-title">第五章 二次型</span>
+                    <ul class="section-list">
+                        <li><a href="player.html?chapter=5-1">5.1 向量的内积</a></li>
+                        <li><a href="player.html?chapter=5-2">5.2 方阵的特征值与特征向量</a></li>
+                        <li><a href="player.html?chapter=5-3">5.3 相似矩阵</a></li>
+                        <li><a href="player.html?chapter=5-4">5.4 实对称矩阵的相似对角化</a></li>
+                        <li><a href="player.html?chapter=5-5">5.5 二次型及其标准形</a></li>
+                        <li><a href="player.html?chapter=5-6">5.6 正定二次型</a></li>
+                    </ul>
+                </li>
+                <li class="chapter-item">
+                    <span class="chapter-title">第六章 其他交叉学科</span>
+                    <ul class="section-list">
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 搜索框 -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="" id="search-input" autocomplete="off">
+                <button class="search-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 主标题 -->
+        <div class="hero-section">
+            <h1 class="main-title">线性代数</h1>
+            <p class="subtitle">Linear Algebra</p>
+            <p class="description">探索数学之美，体验互动学习</p>
+        </div>
+
+        <!-- 知识图谱 -->
+        <div class="knowledge-graph-container">
+            <div class="graph-header">
+                <h2>知识图谱</h2>
+                <p class="graph-subtitle">点击节点探索知识脉络</p>
+            </div>
+            <div class="knowledge-graph" id="knowledge-graph">
+                <!-- 知识图谱将通过JS动态生成 -->
+            </div>
+            <div class="graph-breadcrumb" id="graph-breadcrumb">
+                <span class="breadcrumb-item active" data-level="0">全部章节</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/knowledge-graph.js"></script>
+</body>
+</html>
